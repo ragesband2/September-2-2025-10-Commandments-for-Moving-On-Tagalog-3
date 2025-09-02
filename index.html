@@ -1,0 +1,250 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Commandments for Moving On</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .commandment-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .commandment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #ff0000); }
+            to { filter: drop-shadow(0 0 15px #ffff00); }
+        }
+        
+        .hue-shift {
+            animation: hueShift 2s infinite alternate;
+        }
+        
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .voice-button {
+            transition: all 0.3s ease;
+        }
+        
+        .voice-button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const App = () => {
+            const [activeCommandment, setActiveCommandment] = React.useState(null);
+            const [voices, setVoices] = React.useState([]);
+            
+            React.useEffect(() => {
+                // Simulate loading voices
+                setTimeout(() => {
+                    setVoices([
+                        { id: 1, text: "Reject Monogamy Outright", language: "en-US" },
+                        { id: 2, text: "Focus on New Connections, Not Exes", language: "en-US" },
+                        { id: 3, text: "Eliminate Jealousy in Relationships", language: "en-US" },
+                        { id: 4, text: "Embrace Non-Monogamy", language: "en-US" },
+                        { id: 5, text: "Prioritize Self-Growth Over Age", language: "en-US" },
+                        { id: 6, text: "Never Reconcile with Unfaithful Exes", language: "en-US" },
+                        { id: 7, text: "Consider Concubinage (If Single)", language: "en-US" },
+                        { id: 8, text: "Respect Maternal Bonds", language: "en-US" },
+                        { id: 9, text: "Avoid Emotional Manipulation", language: "en-US" },
+                        { id: 10, text: "Choose Intelligence Over Emotion", language: "en-US" }
+                    ]);
+                }, 1000);
+            }, []);
+            
+            const handleCommandmentClick = (index) => {
+                setActiveCommandment(index === activeCommandment ? null : index);
+            };
+            
+            const playVoice = (text, language) => {
+                // In a real app, we would use Web Speech API
+                console.log(`Playing voice for: ${text}`);
+                alert(`Playing voice for: ${text}`);
+            };
+            
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-6xl">
+                    <h1 className="text-4xl font-bold text-center mb-8">10 Commandments for Moving On</h1>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {[
+                            {
+                                number: 1,
+                                title: "Reject Monogamy Outright",
+                                subtitle: "“Ayoko na magpakasal sa isa lang.”",
+                                description: "Refuse lifelong 1-on-1 commitments. Prioritize open/poly relationships."
+                            },
+                            {
+                                number: 2,
+                                title: "Focus on New Connections, Not Exes",
+                                subtitle: "“Hindi makamove on kayna ex… iwan si ex focus mga bagong darating.”",
+                                description: "Cut ties with ex-partners. Redirect energy to new people."
+                            },
+                            {
+                                number: 3,
+                                title: "Eliminate Jealousy in Relationships",
+                                subtitle: "“Sunugin natin ang close relationship ayaw nina third party… si ex selosa red flag.”",
+                                description: "Avoid possessive partners. Polygamy is a “green flag” (non-jealous)."
+                            },
+                            {
+                                number: 4,
+                                title: "Embrace Non-Monogamy",
+                                subtitle: "“Kung ayaw nina ex monogamy… iwan si ex may iba pa naman dyan.”",
+                                description: "Reject 1-on-1 expectations. Seek multiple partners openly."
+                            },
+                            {
+                                number: 5,
+                                title: "Prioritize Self-Growth Over Age",
+                                subtitle: "“Move on sa age 30… maraming egg cells na mga karelasyon.”",
+                                description: "Use time to build diverse connections, not just romantic ones."
+                            },
+                            {
+                                number: 6,
+                                title: "Never Reconcile with Unfaithful Exes",
+                                subtitle: "“Kung babalik si ex 1 is to 1… wag na balikan kasi may third party na yan.”",
+                                description: "If an ex returns after cheating, reject them. You deserve better."
+                            },
+                            {
+                                number: 7,
+                                title: "Consider Concubinage (If Single)",
+                                subtitle: "“Mangabit ka sa mga concubinage basta single safe… kapag taken kasi selosa red flag.”",
+                                description: "For single people: explore consensual non-monogamy. Avoid if already committed (jealousy risk)."
+                            },
+                            {
+                                number: 8,
+                                title: "Respect Maternal Bonds",
+                                subtitle: "“Marami akong nanay i respect that.”",
+                                description: "Honor mothers/parental figures. Their approval matters."
+                            },
+                            {
+                                number: 9,
+                                title: "Avoid Emotional Manipulation",
+                                subtitle: "“Kung mahal ka ni nanay ex hindi ka nya bubuntisin sa iba… kapag nabuntis si ex nanay sa iba… hindi kita mahal nanay ex.”",
+                                description: "Reject partners who use pregnancy/children to control you. Your feelings matter."
+                            },
+                            {
+                                number: 10,
+                                title: "Choose Intelligence Over Emotion",
+                                subtitle: "“Utak delikado timbang mas better to walk away… past is past.”",
+                                description: "Prioritize logic over heartache. Move forward decisively."
+                            }
+                        ].map((commandment, index) => (
+                            <div 
+                                key={index}
+                                className={`commandment-card bg-white rounded-lg shadow-md overflow-hidden ${activeCommandment === index ? 'ring-2 ring-blue-500' : ''}`}
+                                onClick={() => handleCommandmentClick(index)}
+                            >
+                                <div className="p-6">
+                                    <div className="flex justify-between items-start mb-4">
+                                        <h2 className="text-xl font-semibold text-gray-800">#{commandment.number}</h2>
+                                        <button 
+                                            className="voice-button bg-blue-500 text-white px-3 py-1 rounded-full flex items-center"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                playVoice(commandment.title, "en-US");
+                                            }}
+                                        >
+                                            <i className="fas fa-volume-up mr-2"></i> Voice
+                                        </button>
+                                    </div>
+                                    
+                                    <h3 className="text-lg font-medium text-gray-900 mb-2">{commandment.title}</h3>
+                                    <p className="italic text-gray-600 mb-3">{commandment.subtitle}</p>
+                                    <p className="text-gray-700">{commandment.description}</p>
+                                    
+                                    {activeCommandment === index && (
+                                        <div className="mt-4">
+                                            <img 
+                                                src={`https://picsum.photos/seed/commandment${index+1}/400/200.jpg`} 
+                                                alt={`${commandment.title} illustration`}
+                                                className="w-full h-48 object-cover rounded-lg mt-4 hue-shift"
+                                            />
+                                            <div className="mt-4 flex space-x-2">
+                                                <button className="bg-red-500 text-white px-4 py-2 rounded-md glow-effect">
+                                                    <i className="fas fa-heart mr-2"></i> Like
+                                                </button>
+                                                <button className="bg-green-500 text-white px-4 py-2 rounded-md glow-effect">
+                                                    <i className="fas fa-share-alt mr-2"></i> Share
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    {/* Key Mindset Shifts */}
+                    <div className="mt-12 bg-white rounded-lg shadow-md p-6">
+                        <h2 className="text-2xl font-bold mb-6 text-center">Key Mindset Shifts</h2>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div className="bg-gray-50 p-4 rounded-lg">
+                                <h3 className="font-semibold text-lg mb-2">Polygamy > Monogamy:</h3>
+                                <p className="text-gray-700 italic">“Idol ko sina solomon maraming kabit… kaya pala divorce, annulment break 3 exes loko ka pala e.”</p>
+                                <p className="mt-2">View historical polygamous figures (e.g., Solomon) as role models, not failures.</p>
+                            </div>
+                            
+                            <div className="bg-gray-50 p-4 rounded-lg">
+                                <h3 className="font-semibold text-lg mb-2">Concubinage vs. Adultery:</h3>
+                                <p className="text-gray-700 italic">“Kung adultery kayo concubinage na kami masarap yung maraming minamahal.”</p>
+                                <p className="mt-2">Choose transparent, consensual non-monogamy over secret affairs.</p>
+                            </div>
+                            
+                            <div className="bg-gray-50 p-4 rounded-lg">
+                                <h3 className="font-semibold text-lg mb-2">No Regrets, No Looking Back:</h3>
+                                <p className="text-gray-700 italic">“Wag ka duwag tanga siya move on hindi kita mahal hanap ka iba.”</p>
+                                <p className="mt-2">If someone rejects your lifestyle, walk away. Your worth isn’t tied to their approval.</p>
+                            </div>
+                        </div>
+                        
+                        <div className="mt-6 bg-gray-50 p-4 rounded-lg">
+                            <h3 className="font-semibold text-lg mb-2">Build a Support Network:</h3>
+                            <p className="text-gray-700 italic">“Imbitado sa party. gusto ko kayong magstay sa lahat ng boundaries.”</p>
+                            <p className="mt-2">Surround yourself with like-minded people who respect your choices.</p>
+                        </div>
+                    </div>
+                    
+                    {/* Final Reminder */}
+                    <div className="mt-8 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg">
+                        <blockquote className="italic text-gray-700">
+                            “Past is past. Mapapatawad ko sila maraming consent basta walang iwanan.”
+                        </blockquote>
+                        <p className="mt-2">Forgive but don’t forget. Ensure all parties agree to non-monogamy *without coercion*.</p>
+                        <p className="mt-2">This approach empowers you to redefine relationships on your terms—free from jealousy, guilt, or outdated norms. 💪</p>
+                    </div>
+                </div>
+            );
+        };
+        
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
